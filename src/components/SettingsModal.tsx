@@ -13,6 +13,17 @@ interface SettingsModalProps {
 export function SettingsModal({ open, settings, t, onUpdate, onClose }: SettingsModalProps) {
   if (!open) return null;
 
+  const isVibrationSupported = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+
+  const pulseFeedback = () => {
+    if (!isVibrationSupported) return;
+    try {
+      navigator.vibrate(80);
+    } catch {
+      // Ignore vibration errors
+    }
+  };
+
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={t('settingsTitle')}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
@@ -53,7 +64,11 @@ export function SettingsModal({ open, settings, t, onUpdate, onClose }: Settings
               role="switch"
               aria-checked={settings.alertEnabled}
               className={`toggle-switch${settings.alertEnabled ? ' on' : ''}`}
-              onClick={() => onUpdate({ alertEnabled: !settings.alertEnabled })}
+              onClick={() => {
+                const next = !settings.alertEnabled;
+                onUpdate({ alertEnabled: next });
+                if (next && settings.hapticsEnabled) pulseFeedback();
+              }}
             >
               <span className="toggle-thumb" />
             </button>
@@ -85,11 +100,16 @@ export function SettingsModal({ open, settings, t, onUpdate, onClose }: Settings
               role="switch"
               aria-checked={settings.hapticsEnabled}
               className={`toggle-switch${settings.hapticsEnabled ? ' on' : ''}`}
-              onClick={() => onUpdate({ hapticsEnabled: !settings.hapticsEnabled })}
+              onClick={() => {
+                const next = !settings.hapticsEnabled;
+                onUpdate({ hapticsEnabled: next });
+                if (next) pulseFeedback();
+              }}
             >
               <span className="toggle-thumb" />
             </button>
           </div>
+          {!isVibrationSupported && <p className="field-hint">{t('hapticsUnsupported')}</p>}
         </div>
 
         <div className="field-group">

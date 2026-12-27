@@ -16,6 +16,16 @@ import { HistoryModal } from './components/HistoryModal';
 import { AboutModal } from './components/AboutModal';
 
 const VIBRATE_COOLDOWN_MS = 3000;
+const ALERT_VIBRATE_PATTERN: number[] = [200, 100, 200];
+
+function triggerVibrate(pattern: number | number[]): void {
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+  try {
+    navigator.vibrate(pattern);
+  } catch {
+    // Ignore vibration errors on restricted devices/browsers
+  }
+}
 
 export default function App() {
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
@@ -63,11 +73,14 @@ export default function App() {
 
   // Debounced haptic feedback when alert threshold is crossed
   useEffect(() => {
-    if (!isAlertActive || !settings.hapticsEnabled) return;
+    if (!isAlertActive || !settings.hapticsEnabled) {
+      lastVibrateRef.current = 0;
+      return;
+    }
     const now = Date.now();
     if (now - lastVibrateRef.current >= VIBRATE_COOLDOWN_MS) {
       lastVibrateRef.current = now;
-      navigator.vibrate?.(60);
+      triggerVibrate(ALERT_VIBRATE_PATTERN);
     }
   }, [isAlertActive, settings.hapticsEnabled, reading?.timestamp]);
 
