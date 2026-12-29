@@ -1,0 +1,54 @@
+{
+  "name": "Shor",
+  "tagline": "Offline noise meter. Zero ads, zero recording, English & Hindi.",
+  "cardSummary": "A calm, offline-first dBA noise meter with live sparklines, FFT spectrum mode, calibration, alerts, and Hindi/English UI—no ads or sign-up.",
+  "categories": [
+    "Utilities",
+    "Tools",
+    "Health & Wellness"
+  ],
+  "tags": [
+    "noise meter",
+    "decibel",
+    "dBA",
+    "sound level",
+    "offline pwa",
+    "hindi",
+    "privacy"
+  ],
+  "highlights": [
+    "100% Offline",
+    "Zero Recording",
+    "No Sign-Up",
+    "English & Hindi"
+  ],
+  "shareCopy": "Found a clean, ad-free noise meter PWA called Shor — works offline, switches between English & Hindi, keeps audio strictly on-device, and even has a live FFT spectrum view. Worth pinning to your home screen.",
+  "cover": "storefront/cover.png",
+  "screenshots": [
+    {
+      "file": "storefront/screenshots/01-hero.png",
+      "caption": "Open it, tap once, and get a calm, readable room check with live MIN/AVG/PEAK stats and a scrolling history bar.",
+      "alt": "Shor noise meter in Light Mode actively measuring normal conversation at 46 dBA with radial gauge, MIN/AVG/PEAK stats, and multi-zone sparkline."
+    },
+    {
+      "file": "storefront/screenshots/02-core-flow.png",
+      "caption": "Cross your alert limit and the gauge, tip, and pulsing red frame warn you immediately—plus a gentle vibration nudge on supported phones.",
+      "alt": "Shor noise meter crossing the alert threshold with a pulsing red card border and live loudness warning."
+    },
+    {
+      "file": "storefront/screenshots/03-standout-feature.png",
+      "caption": "Flip to Hindi (हिंदी) in one tap and swap the sparkline for a live 48-bar frequency spectrum visualizer.",
+      "alt": "Shor displaying its full Hindi interface alongside the live 48-bar FFT frequency spectrum equalizer."
+    },
+    {
+      "file": "storefront/screenshots/04-theme-or-customization.png",
+      "caption": "Dial in mic calibration (-20 to +20 dB), set your alert ceiling, or toggle haptics and Pro spectrum view in quiet Dark Mode.",
+      "alt": "Shor in Dark Mode with the Settings modal open showing calibration offset, alert threshold, vibration, and live frequency spectrum toggles."
+    },
+    {
+      "file": "storefront/screenshots/05-payoff.png",
+      "caption": "Save labeled moments directly on your device—color-coded by zone with timestamps, MIN/PEAK context, and zero cloud sync.",
+      "alt": "Shor Saved Snapshots list in Dark Mode showing labeled readings for kitchen mixer, evening balcony traffic, ceiling fan, and bedroom at night."
+    }
+  ]
+}

@@ -92,7 +92,6 @@ export function SparklineCanvas({
           const barCount = 60;
           const barGap = 2;
           const barWidth = Math.max(2, (width - barGap * (barCount - 1)) / barCount);
-          const step = Math.max(1, points.length / barCount);
           const visible = points.slice(-barCount);
 
           const offset = barCount - visible.length;
@@ -103,12 +102,11 @@ export function SparklineCanvas({
             const x = (offset + i) * (barWidth + barGap);
             const y = height - barH;
 
-            ctx.fillStyle = getZoneColorHex(pt.dba, isDark);
+            ctx.fillStyle = getZoneColorHex(Math.round(pt.dba), isDark);
             ctx.beginPath();
             ctx.roundRect(x, y, barWidth, barH, 2);
             ctx.fill();
           }
-          void step;
         }
       }
 

@@ -20,7 +20,7 @@ export function RadialGauge({ dba, status, t }: RadialGaugeProps) {
   const normalized = dba !== null ? Math.min(1, Math.max(0, (dba - 20) / 100)) : 0;
   const dashOffset = ARC_LENGTH * (1 - normalized);
 
-  const zoneMeta = dba !== null ? classifyZone(dba) : null;
+  const zoneMeta = displayValue !== null ? classifyZone(displayValue) : null;
   const strokeColor = zoneMeta ? zoneMeta.colorVar : 'var(--zone-quiet)';
 
   let primaryLabel = t('idlePrompt');

@@ -10,6 +10,7 @@ export interface HistoryPoint {
 
 const MAX_HISTORY_POINTS = 300; // ~30s at 10Hz
 const UI_THROTTLE_MS = 90;      // ~11Hz numeric update
+const WARMUP_MS = 250;          // Skip initial silent mic buffer frames
 
 export type MeterErrorType = 'permission' | 'generic' | null;
 
@@ -18,6 +19,7 @@ export function useNoiseMeter(calibrationOffset: number) {
   const rafRef = useRef<number | null>(null);
   const calibrationRef = useRef(calibrationOffset);
   const lastUiUpdateRef = useRef(0);
+  const startTimeRef = useRef(0);
   const sumRef = useRef(0);
   const countRef = useRef(0);
   const minRef = useRef(Infinity);
@@ -70,6 +72,15 @@ export function useNoiseMeter(calibrationOffset: number) {
       if (sample) {
         liveDbaRef.current = sample.smoothedDba;
 
+        // Ignore brief startup warm-up frames where the mic buffer may still be all zeros
+        if (now - startTimeRef.current < WARMUP_MS) {
+          if (sample.rawDba <= 20.1) {
+            engine.resetSmoothing();
+            rafRef.current = requestAnimationFrame(tick);
+            return;
+          }
+        }
+
         if (now - lastUiUpdateRef.current >= UI_THROTTLE_MS) {
           lastUiUpdateRef.current = now;
 
@@ -80,7 +91,7 @@ export function useNoiseMeter(calibrationOffset: number) {
           if (val > peakRef.current) peakRef.current = val;
 
           const avg = sumRef.current / countRef.current;
-          const zoneMeta = classifyZone(val);
+          const zoneMeta = classifyZone(Math.round(val));
           const timestamp = Date.now();
 
           historyRef.current.push({ dba: val, timestamp });
@@ -116,6 +127,7 @@ export function useNoiseMeter(calibrationOffset: number) {
       await engineRef.current.start();
       setStatus('listening');
       lastUiUpdateRef.current = 0;
+      startTimeRef.current = performance.now();
       startLoop();
     } catch (err) {
       engineRef.current.stop();

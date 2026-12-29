@@ -84,7 +84,7 @@ export default function App() {
     }
   }, [isAlertActive, settings.hapticsEnabled, reading?.timestamp]);
 
-  const zoneColorVar = reading ? classifyZone(reading.currentDba).colorVar : 'var(--zone-quiet)';
+  const zoneColorVar = reading ? classifyZone(Math.round(reading.currentDba)).colorVar : 'var(--zone-quiet)';
 
   const handleStartPause = useCallback(() => {
     if (status === 'listening') {

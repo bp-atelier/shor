@@ -1,0 +1,8 @@
+Generate a single bold, high-contrast 16:9 landscape storefront cover illustration (1600x900 or 1280x720) for "Shor", a minimalist offline acoustic noise-level meter app.
+
+Visual direction:
+- Purely visual icon-driven editorial graphic design — STRICTLY NO TEXT, NO LETTERS, NO NUMBERS, NO UI LABELS, NO WATERMARKS, NO BADGES.
+- Background: Sleek, velvety matte dark slate-charcoal (#0E1015) with a subtle radial emerald glow (#2E9B76 at low opacity) radiating from the center and faint, ultra-thin concentric acoustic contour rings fading toward the edges.
+- Centerpiece emblem: Directly inspired by the app's geometric logo — a crisp rounded-square emerald green tile (#2E9B76) subtly elevated with soft studio lighting and a delicate rim highlight, containing two pure white concentric upper semicircle sound-wave arcs, a solid white center dot, and a clean white horizontal baseline bar beneath it.
+- Surrounding visual motifs from the app: Flanked harmoniously across the lower horizontal plane by minimalist rounded vertical sound-level sparkline / frequency spectrum bars rendered in the app's exact four-zone palette — emerald green (#49C59A), steel blue (#5CA8CC), warm amber (#F0AE52), and soft coral red (#F06A76) — tapering gently outward like a live acoustic readout. Behind the emblem, a delicate open 270-degree circular gauge arc sweeps subtly around the icon, blending smoothly from emerald green through steel blue and warm amber to a hint of coral red on a faint dark track (#252A36).
+- Style: Clean modern indie hardware/industrial product art, crisp vector-inspired precision with subtle frosted-glass depth and soft ambient shadows. Instantly legible, balanced, and striking even when shrunk down to a small thumbnail card.
