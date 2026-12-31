@@ -19,7 +19,7 @@ const ABOUT_CONFIG = {
   buyMeACoffeeUrl: 'https://buymeacoffee.com/beeshoepew',
   upiQrImage: `${import.meta.env.BASE_URL}upi-qr.png`,
   payeeName: 'Bishal Poonia',
-  upiId: '7742059898@PTYES',
+  upiId: '7742059898@ptsbi',
   paymentNote: 'Tip for Shor',
   supportedApps: 'GPay · PhonePe · Paytm · BHIM',
 };
