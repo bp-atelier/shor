@@ -8,7 +8,6 @@ import {
   Heart,
   QrCode,
   ShieldCheck,
-  Smartphone,
   X,
 } from 'lucide-react';
 import type { TranslationKey } from '../i18n/translations';
@@ -43,12 +42,6 @@ export function AboutModal({ open, t, onClose }: AboutModalProps) {
   }, [open]);
 
   if (!open) return null;
-
-  const upiDeepLink = `upi://pay?pa=${encodeURIComponent(
-    ABOUT_CONFIG.upiId
-  )}&pn=${encodeURIComponent(ABOUT_CONFIG.payeeName)}&tn=${encodeURIComponent(
-    ABOUT_CONFIG.paymentNote
-  )}&cu=INR`;
 
   async function handleCopyUpi() {
     try {
@@ -193,17 +186,16 @@ export function AboutModal({ open, t, onClose }: AboutModalProps) {
               </div>
             </div>
 
-            <div className="about-actions">
-              <a href={upiDeepLink} className="about-action-btn about-btn-primary">
-                <Smartphone size={14} strokeWidth={2} />
-                <span>{t('tipOpenUpiApp')}</span>
-              </a>
+            <p className="donate-thanks-note" style={{ marginTop: 10, marginBottom: 10, lineHeight: 1.45 }}>
+              {t('tipPaymentHint')}
+            </p>
 
+            <div className="about-actions" style={{ gridTemplateColumns: '1fr' }}>
               <a
                 href={ABOUT_CONFIG.buyMeACoffeeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="about-action-btn about-btn-secondary"
+                className="about-action-btn about-btn-primary"
               >
                 <Coffee size={14} strokeWidth={2} />
                 <span>{t('tipBuyMeACoffee')}</span>
